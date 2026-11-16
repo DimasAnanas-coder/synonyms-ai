@@ -10,9 +10,9 @@ class EmbeddingManager:
         self.directory = directory or Path(__file__).parent / "embeddings"
 
     def randomize(self, rows: int, cols: int) -> Matrix:
-        """Create a matrix with random embedding values from 0.01 to 1.0."""
+        """Create a matrix with random embedding values from -1.0 to 1.0."""
         data = [
-            [random.randint(1, 100) / 100 for _ in range(cols)]
+            [random.randint(-100, 100) / 100 for _ in range(cols)]
             for _ in range(rows)
         ]
         return Matrix(rows, cols, data)
